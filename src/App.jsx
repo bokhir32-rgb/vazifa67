@@ -1,296 +1,420 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 const COURSES = [
   {
     id: 1,
-    category: 'AI & Data',
-    badge: 'ENG OMMABOP',
-    title: 'Generative AI & LLM Engineering',
+    category: 'AI & Neural',
+    tag: 'TOP TANLOV 2026',
+    title: 'AI Engineering & Autonomous Agents',
     duration: '8 oy',
-    format: 'Offline / Hybrid',
-    salary: '$1,200+ boshlang‘ich',
-    stack: ['Python', 'PyTorch', 'OpenAI API', 'LangChain', 'RAG'],
-    desc: 'Neyron tarmoqlar, shaxsiy AI agentlar va korporativ sun’iy intellekt tizimlarini noldan yaratish.'
+    schedule: 'Haftada 3 kun • 2.5 soat',
+    salary: '$1,400 – $2,800',
+    grant: '30% gacha grant',
+    stack: ['Python', 'PyTorch', 'LangGraph', 'OpenAI / Gemini API', 'Vector DB'],
+    modules: ['Neyron tarmoqlar arxitekturasi', 'RAG va shaxsiy LLM tizimlar', 'AI Agentlar avtomatizatsiyasi', 'Production Deployment'],
+    desc: 'Zamonaviy sun’iy intellekt modellari, avtonom AI-agentlar va korporativ intellektual tizimlarni noldan qurish.'
   },
   {
     id: 2,
-    category: 'Web & App',
-    badge: 'FULLSTACK',
-    title: 'Modern Fullstack Architecture',
+    category: 'Fullstack',
+    tag: 'ENG YUQORI TALAB',
+    title: 'Senior-Track Fullstack & Cloud',
     duration: '9 oy',
-    format: 'Offline / Bootcamp',
-    salary: '$1,000+ boshlang‘ich',
-    stack: ['React 19', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    desc: 'Yuqori yuklamali veb-platformalar, SaaS tizimlar va zamonaviy mikroservis arxitekturasi.'
+    schedule: 'Haftada 3 kun • 2.5 soat',
+    salary: '$1,100 – $2,400',
+    grant: '25% gacha grant',
+    stack: ['React 19', 'Next.js', 'TypeScript', 'Node.js / Go', 'PostgreSQL', 'Docker'],
+    modules: ['Frontend arxitektura va State', 'Yuqori yuklamali Backend API', 'Ma’lumotlar bazasi optimizatsiyasi', 'CI/CD va Cloud Serverlar'],
+    desc: 'Millionlab foydalanuvchilarga mo‘ljallangan tezkor veb-platformalar va SaaS startaplarni yaratish.'
   },
   {
     id: 3,
-    category: 'Dizayn',
-    badge: 'CREATIVE',
-    title: 'Product UI/UX & 3D Motion Design',
+    category: 'Design & 3D',
+    tag: 'CREATIVE LAB',
+    title: 'Product UI/UX & Interactive 3D Web',
     duration: '6 oy',
-    format: 'Offline',
-    salary: '$900+ boshlang‘ich',
-    stack: ['Figma', 'Spline 3D', 'Framer', 'Design Systems', 'After Effects'],
-    desc: 'Foydalanuvchi tajribasiga asoslangan interaktiv interfeyslar va 3D veb-animatsiyalar.'
+    schedule: 'Haftada 3 kun • 2 soat',
+    salary: '$950 – $2,000',
+    grant: '20% gacha grant',
+    stack: ['Figma Pro', 'Spline 3D', 'Framer', 'Design Systems', 'Rive Motion'],
+    modules: ['UX Tadqiqot va Prototiplash', 'Murakkab Design System qurish', '3D Web va mikro-animatsiyalar', 'Real Fintech SuperApp keysi'],
+    desc: 'Foydalanuvchilarni hayratda qoldiradigan zamonaviy interfeyslar va 3D veb-tajribalar dizayni.'
   },
   {
     id: 4,
     category: 'CyberSec',
-    badge: 'PRO LEVEL',
-    title: 'Offensive Cyber Security & DevSecOps',
+    tag: 'ELITE SECURITY',
+    title: 'Ethical Hacking & Cloud DevSecOps',
     duration: '8 oy',
-    format: 'Offline Lab',
-    salary: '$1,300+ boshlang‘ich',
-    stack: ['Kali Linux', 'Pentesting', 'Docker', 'Kubernetes', 'AWS'],
-    desc: 'Bulutli infratuzilmani himoyalash, zaifliklarni aniqlash va xavfsizlik auditi.'
+    schedule: 'Haftada 3 kun • 2.5 soat',
+    salary: '$1,500 – $3,000',
+    grant: '30% gacha grant',
+    stack: ['Kali Linux', 'Penetration Testing', 'Kubernetes', 'AWS Security', 'Zero-Trust'],
+    modules: ['Tarmoq va Veb zaifliklar auditi', 'Kiberhujumlardan himoya', 'Kubernetes va konteyner xavfsizligi', 'Red Team / Blue Team amaliyoti'],
+    desc: 'Banklar va yirik texnologik kompaniyalar tizimlarini kiberhujumlardan himoya qilish san’ati.'
   },
   {
     id: 5,
-    category: 'Web & App',
-    badge: 'MOBILE',
-    title: 'Cross-Platform Mobile (iOS & Android)',
+    category: 'Fullstack',
+    tag: 'MOBILE PRO',
+    title: 'Mobile SuperApp Engineering',
     duration: '7 oy',
-    format: 'Offline / Hybrid',
-    salary: '$950+ boshlang‘ich',
-    stack: ['React Native', 'Expo', 'SwiftUI', 'Firebase', 'GraphQL'],
-    desc: 'App Store va Google Play uchun tezkor va silliq ishlovchi mobil ilovalar ishlab chiqish.'
+    schedule: 'Haftada 3 kun • 2 soat',
+    salary: '$1,050 – $2,200',
+    grant: '20% gacha grant',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Swift / Kotlin', 'GraphQL'],
+    modules: ['Native UI va 60fps animatsiya', 'Offline-first arxitektura', 'To‘lov tizimlari integratsiyasi', 'App Store & Google Play reliz'],
+    desc: 'iOS va Android platformalari uchun bir vaqtda ishlovchi mukammal mobil ilovalar ishlab chiqish.'
   },
   {
     id: 6,
-    category: 'AI & Data',
-    badge: 'ANALYTICS',
-    title: 'Big Data & FinTech Analytics',
+    category: 'AI & Neural',
+    tag: 'FINTECH DATA',
+    title: 'Data Science & Predictive Analytics',
     duration: '6 oy',
-    format: 'Offline',
-    salary: '$1,100+ boshlang‘ich',
-    stack: ['SQL', 'Python', 'Apache Spark', 'Power BI', 'Machine Learning'],
-    desc: 'Katta hajmdagi moliyaviy ma’lumotlarni tahlil qilish va bashoratli modellar qurish.'
+    schedule: 'Haftada 3 kun • 2 soat',
+    salary: '$1,200 – $2,500',
+    grant: '25% gacha grant',
+    stack: ['Python', 'SQL', 'Pandas', 'Scikit-Learn', 'Apache Spark', 'Tableau'],
+    modules: ['Katta ma’lumotlar (Big Data) tahlili', 'Skoring va bashorat modellari', 'A/B testlash va biznes metrikalar', 'Avtomatlashtirilgan BI dashboardlar'],
+    desc: 'Katta hajmdagi ma’lumotlar asosida biznes qarorlarini qabul qiluvchi algoritmlar yaratish.'
   }
 ];
 
 const MENTORS = [
   {
     id: 1,
-    name: 'Amirbek Sultonov',
-    role: 'Principal AI Architect',
-    company: 'Ex-Yandex / EPAM',
-    exp: '8 yil tajriba',
-    initials: 'AS',
-    accent: '#00f5d4',
-    skills: ['LLM', 'Deep Learning', 'Python', 'MLOps'],
-    quote: 'Biz shunchaki kod yozishni emas, balki muammolarga muhandislik nuqtai nazaridan yechim topishni o‘rgatamiz.'
+    name: 'Shoxrux Olimov',
+    role: 'Principal AI & ML Architect',
+    company: 'Ex-Yandex / Senior AI Lead',
+    exp: '9 yillik tajriba',
+    projects: '18+ xalqaro AI tizim',
+    initials: 'SO',
+    color: '#00f5d4',
+    skills: ['LLM', 'PyTorch', 'Distributed AI', 'Python'],
+    bio: 'Yirik fintech va e-commerce kompaniyalar uchun tavsiya tizimlari va ovozli AI-assistentlar arxitektori.'
   },
   {
     id: 2,
-    name: 'Nilufar Xodjayeva',
-    role: 'Head of Product Design',
-    company: 'TBC Digital / Artel',
-    exp: '6 yil tajriba',
-    initials: 'NX',
-    accent: '#8b5cf6',
-    skills: ['UI/UX', 'Design Systems', '3D Web', 'Framer'],
-    quote: 'Yaxshi dizayn ko‘rinmaydi — u foydalanuvchini maqsadiga eng qisqa yo‘l bilan olib boradi.'
+    name: 'Zarina Abdullayeva',
+    role: 'Design Director & 3D Artist',
+    company: 'TBC Digital / Awwwards Jury',
+    exp: '7 yillik tajriba',
+    projects: '30+ SuperApp dizayni',
+    initials: 'ZA',
+    color: '#a855f7',
+    skills: ['Product Design', 'Spline 3D', 'Design Ops', 'Framer'],
+    bio: 'Millionlab foydalanuvchilarga ega bank ilovalari va xalqaro startaplar dizayn tizimi muallifi.'
   },
   {
     id: 3,
-    name: 'Timur Kadirov',
-    role: 'Staff Fullstack Engineer',
+    name: 'Javohir Karimov',
+    role: 'Staff Fullstack & Cloud Engineer',
     company: 'Uzum Tech Lead',
-    exp: '7 yil tajriba',
-    initials: 'TK',
-    accent: '#3b82f6',
-    skills: ['React', 'Next.js', 'Go', 'System Design'],
-    quote: 'Har bir bitiruvchi kurs yakunida kamida 3 ta real tijoriy loyiha bilan chiqadi.'
+    exp: '8 yillik tajriba',
+    projects: 'High-Load Architecture',
+    initials: 'JK',
+    color: '#38bdf8',
+    skills: ['React', 'Next.js', 'Go', 'Kubernetes'],
+    bio: 'Soniya ichida minglab so‘rovlarni qayta ishlovchi mikroservislar va zamonaviy frontend tizimlar ustasi.'
   },
   {
     id: 4,
-    name: 'Rustam Mirzayev',
-    role: 'Lead Security Researcher',
-    company: 'CyberLab Global',
-    exp: '9 yil tajriba',
-    initials: 'RM',
-    accent: '#f43f5e',
-    skills: ['AppSec', 'Cloud Security', 'Linux', 'Zero-Trust'],
-    quote: 'Xavfsizlik — bu qo‘shimcha funksiya emas, balki har qanday zamonaviy tizimning poydevori.'
+    name: 'Temurbek Xasanov',
+    role: 'Head of Offensive Security',
+    company: 'CyberShield Global',
+    exp: '10 yillik tajriba',
+    projects: 'OSCP / CISSP Sertifikat',
+    initials: 'TX',
+    color: '#fb7185',
+    skills: ['Pentest', 'AppSec', 'Cloud Defense', 'Linux'],
+    bio: 'Xalqaro bank tizimlari xavfsizlik auditi mutaxassisi va Bug Bounty musobaqalari g‘olibi.'
   }
 ];
 
 const GRADUATES = [
-  { name: 'Diyorbek M.', role: 'Frontend Developer', company: 'Uzum Tech', salary: '$1,400', project: 'E-commerce Checkout Engine' },
-  { name: 'Sabina R.', role: 'Product Designer', company: 'Payme', salary: '$1,150', project: 'Fintech SuperApp Redesign' },
-  { name: 'Jahongir O.', role: 'AI Engineer', company: 'EPAM Systems', salary: '$1,800', project: 'Voice AI Customer Assistant' },
-  { name: 'Kamola T.', role: 'Data Analyst', company: 'TBC Bank', salary: '$1,250', project: 'Credit Scoring ML Model' }
+  { name: 'Azizbek N.', role: 'AI Engineer', company: 'EPAM Systems', salary: '$1,900', time: '7 oyda', project: 'Ko‘p tilli yuridik AI-maslahatchi' },
+  { name: 'Madinabonu S.', role: 'Product Designer', company: 'Uzum Bank', salary: '$1,350', time: '6 oyda', project: '3D interaktiv kripto-hamyon interfeysi' },
+  { name: 'Oybek R.', role: 'Fullstack Developer', company: 'Payme', salary: '$1,600', time: '8 oyda', project: 'Real-time to‘lovlar monitoring tizimi' },
+  { name: 'Lola K.', role: 'Security Analyst', company: 'TBC Bank', salary: '$1,500', time: '8 oyda', project: 'Avtomatlashtirilgan zaiflik skaneri' }
+];
+
+const TECH_MARQUEE = [
+  'REACT 19', 'PYTHON & PYTORCH', 'NEXT.JS', 'GENERATIVE AI', 'TYPESCRIPT',
+  'SPLINE 3D', 'KUBERNETES', 'CYBER SECURITY', 'FIGMA PRO', 'GO LANG', 'OPENAI & GEMINI'
 ];
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
-  const [filter, setFilter] = useState('Barchasi');
-  const [modalTitle, setModalTitle] = useState(null);
-  const [formData, setFormData] = useState({ name: '', phone: '', track: 'Generative AI & LLM Engineering', format: 'Offline (Toshkent)' });
-  const [isSent, setIsSent] = useState(false);
+  const [selectedCat, setSelectedCat] = useState('Barchasi');
+  const [expandedCourse, setExpandedCourse] = useState(null);
+  const [simTrack, setSimTrack] = useState(0);
+  const [modalCourse, setModalCourse] = useState(null);
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  const categories = ['Barchasi', 'AI & Data', 'Web & App', 'Dizayn', 'CyberSec'];
-  const visibleCourses = filter === 'Barchasi' ? COURSES : COURSES.filter(c => c.category === filter);
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    course: 'AI Engineering & Autonomous Agents',
+    level: 'Noldan boshlayman'
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-  const openApplyModal = (courseName = 'Bepul Texnik Konsultatsiya') => {
-    setModalTitle(courseName);
-    setIsSent(false);
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  const categories = ['Barchasi', 'AI & Neural', 'Fullstack', 'Design & 3D', 'CyberSec'];
+  const filteredCourses = selectedCat === 'Barchasi'
+    ? COURSES
+    : COURSES.filter(c => c.category === selectedCat);
+
+  const navigate = (page) => {
+    setActivePage(page);
+    setMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSubmit = (e) => {
+  const openModal = (title = 'Bepul Sinov Darsi & Grant') => {
+    setModalCourse(title);
+    setSubmitted(false);
+  };
+
+  const handleLeadSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) return;
-    setIsSent(true);
+    if (!form.name.trim() || !form.phone.trim()) return;
+    setSubmitted(true);
   };
+
+  const simOptions = [
+    { label: 'AI Engineer', months: '8 oy', salary: '$1,800', projects: '4 ta AI Agent', role: 'Junior+ AI Developer' },
+    { label: 'Fullstack Dev', months: '9 oy', salary: '$1,450', projects: '5 ta Web App', role: 'Middle-Ready Fullstack' },
+    { label: '3D UI/UX Designer', months: '6 oy', salary: '$1,250', projects: '6 ta Case Study', role: 'Product Designer' }
+  ];
 
   return (
-    <div className="aetheria-root">
-      {/* AMBIENT BACKGROUND EFFECTS */}
-      <div className="bg-grid-overlay"></div>
-      <div className="aurora-blob blob-1"></div>
-      <div className="aurora-blob blob-2"></div>
+    <div className="vortex-app">
+      {/* INTERACTIVE CURSOR SPOTLIGHT */}
+      <div
+        className="cursor-spotlight"
+        style={{
+          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(0, 245, 212, 0.08), transparent 45%)`
+        }}
+      />
+      <div className="cyber-grid" />
+      <div className="glow-orb orb-top-left" />
+      <div className="glow-orb orb-bottom-right" />
 
-      {/* GLASS NAVBAR */}
-      <header className="glass-header">
-        <div className="container nav-wrapper">
-          <div className="brand" onClick={() => setActivePage('home')}>
-            <div className="brand-orb"></div>
-            <span className="brand-name">AETHERIA</span>
-            <span className="brand-tag">ACADEMY</span>
+      {/* FLOATING GLASS NAVBAR */}
+      <header className="top-nav">
+        <div className="container nav-container">
+          <div className="logo-group" onClick={() => navigate('home')}>
+            <div className="logo-prism">
+              <span />
+            </div>
+            <div className="logo-words">
+              <strong>VORTEX</strong>
+              <small>NEXUS ACADEMY</small>
+            </div>
           </div>
 
-          <nav className="nav-menu">
+          <nav className="desktop-nav">
             {[
               { id: 'home', label: 'Asosiy' },
               { id: 'courses', label: 'Yo‘nalishlar' },
               { id: 'mentors', label: 'Mentorlar' },
-              { id: 'career', label: 'Karyera & Natijalar' },
+              { id: 'results', label: 'Natijalar' },
               { id: 'contact', label: 'Aloqa & Grant' }
-            ].map(item => (
+            ].map(tab => (
               <button
-                key={item.id}
-                className={`nav-pill ${activePage === item.id ? 'active' : ''}`}
-                onClick={() => setActivePage(item.id)}
+                key={tab.id}
+                className={`nav-link ${activePage === tab.id ? 'active' : ''}`}
+                onClick={() => navigate(tab.id)}
               >
-                {item.label}
+                {tab.label}
               </button>
             ))}
           </nav>
 
-          <button className="btn-glow" onClick={() => openApplyModal('Grant va Sinov Darsi')}>
-            <span>Qabul 2026</span>
-            <span className="arrow">↗</span>
-          </button>
+          <div className="nav-actions">
+            <button className="btn-neon" onClick={() => openModal('30% Grant & Sinov Darsi')}>
+              <span>Bepul dars</span>
+              <span className="btn-icon">↗</span>
+            </button>
+            <button className="burger-btn" onClick={() => setMobileMenu(!mobileMenu)}>
+              {mobileMenu ? '✕' : '☰'}
+            </button>
+          </div>
         </div>
+
+        {mobileMenu && (
+          <div className="mobile-drawer">
+            {[
+              { id: 'home', label: 'Asosiy sahifa' },
+              { id: 'courses', label: 'Yo‘nalishlar (6)' },
+              { id: 'mentors', label: 'Mentorlar jamoasi' },
+              { id: 'results', label: 'Bitiruvchilar natijasi' },
+              { id: 'contact', label: 'Aloqa va Grant' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                className={activePage === tab.id ? 'active' : ''}
+                onClick={() => navigate(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
-      {/* MAIN VIEWPORT (5 SAHIFA) */}
-      <main className="viewport">
+      {/* MAIN CONTENT (5 SAHIFA) */}
+      <main className="page-wrapper">
         {/* ================= 1. BOSH SAHIFA ================= */}
         {activePage === 'home' && (
-          <div className="view-enter">
-            <section className="hero-section">
-              <div className="container hero-layout">
-                <div className="hero-left">
-                  <div className="status-chip">
-                    <span className="pulse-dot"></span>
-                    <span>2026 Qishki-Bahorgi Qabul Ochiq • 30% Grant Dasturi</span>
+          <div className="fade-stage">
+            <section className="hero">
+              <div className="container hero-grid">
+                <div className="hero-content">
+                  <div className="hero-badge">
+                    <span className="live-dot" />
+                    <span>2026 QABUL OCHIQ • SUN’IY INTELLEKT VA DASTURLASH</span>
                   </div>
-                  <h1 className="hero-heading">
-                    Kod yozishdan <span className="gradient-text">texnologik yetakchilik</span> sari.
+                  <h1 className="hero-title">
+                    Oddiy o‘quvchi emas, <span className="text-aurora">texnologik yaratuvchi</span> bo‘ling.
                   </h1>
-                  <p className="hero-sub">
-                    Aetheria IT Academy — sun’iy intellekt, yuqori yuklamali veb-tizimlar va produkt dizayn bo‘yicha 
-                    real IT kompaniya muhitiga asoslangan intensiv akademiya.
+                  <p className="hero-desc">
+                    Vortex Nexus Academy — real IT kompaniya muhiti, shaxsiy AI-mentorlar va 100% amaliy 
+                    bootcamp tizimi. 6–9 oy ichida noldan xalqaro darajadagi muhandisga aylaning.
                   </p>
-                  <div className="hero-cta-group">
-                    <button className="btn-glow lg" onClick={() => openApplyModal('Bepul Birinchi Dars')}>
-                      Bepul sinov darsiga yozilish ↗
+
+                  <div className="hero-btns">
+                    <button className="btn-neon xl" onClick={() => openModal('Birinchi Bepul Darsga Yozilish')}>
+                      Birinchi darsga bepul yozilish ↗
                     </button>
-                    <button className="btn-glass lg" onClick={() => setActivePage('courses')}>
-                      Yo‘nalishlarni o‘rganish
+                    <button className="btn-outline-glass xl" onClick={() => navigate('courses')}>
+                      Dasturlarni ko‘rish
                     </button>
                   </div>
 
-                  <div className="trust-strip">
-                    <span>Hamkor IT kompaniyalar:</span>
-                    <div className="partners-row">
-                      <strong>UZUM TECH</strong>
-                      <strong>EPAM</strong>
-                      <strong>TBC DIGITAL</strong>
-                      <strong>PAYME</strong>
+                  <div className="hero-kpis">
+                    <div className="kpi-item">
+                      <strong>96.2%</strong>
+                      <span>Ishga joylashish</span>
+                    </div>
+                    <div className="kpi-divider" />
+                    <div className="kpi-item">
+                      <strong>$1,420</strong>
+                      <span>O‘rtacha boshlang‘ich maosh</span>
+                    </div>
+                    <div className="kpi-divider" />
+                    <div className="kpi-item">
+                      <strong>24/7</strong>
+                      <span>Open-Space Lab</span>
                     </div>
                   </div>
                 </div>
 
-                {/* BENTO HERO VISUAL */}
-                <div className="hero-bento">
-                  <div className="bento-card main-terminal">
-                    <div className="terminal-top">
-                      <div className="dots"><i></i><i></i><i></i></div>
-                      <span>aetheria-ai-lab.tsx</span>
-                    </div>
-                    <pre className="code-snippet">
-{`const student = await Aetheria.enroll({
-  track: "AI & Fullstack",
-  mentorship: "1-on-1 Senior",
-  realProjects: 4,
-  careerSupport: true
-});
-
-// Natija: 6 oyda Junior+ daraja 🚀`}
-                    </pre>
+                {/* INTERACTIVE CAREER SIMULATOR CARD */}
+                <div className="simulator-card">
+                  <div className="sim-header">
+                    <div className="window-dots"><i /><i /><i /></div>
+                    <span className="sim-title">⚡ KARYERA SIMULYATORI 2026</span>
                   </div>
 
-                  <div className="bento-row">
-                    <div className="bento-card stat-glass">
-                      <span className="stat-num gradient-text">94.8%</span>
-                      <p>Bitiruvchilar 3 oy ichida ishga joylashadi</p>
+                  <p className="sim-prompt">Yo‘nalishni tanlang va natijangizni ko‘ring:</p>
+                  <div className="sim-tabs">
+                    {simOptions.map((opt, idx) => (
+                      <button
+                        key={idx}
+                        className={simTrack === idx ? 'sim-tab active' : 'sim-tab'}
+                        onClick={() => setSimTrack(idx)}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="sim-output">
+                    <div className="sim-row">
+                      <span>O‘qish muddati:</span>
+                      <strong>{simOptions[simTrack].months}</strong>
                     </div>
-                    <div className="bento-card stat-glass">
-                      <span className="stat-num">$1,250</span>
-                      <p>Bitiruvchilarning o‘rtacha boshlang‘ich maoshi</p>
+                    <div className="sim-row">
+                      <span>Bitiruv darajasi:</span>
+                      <strong className="cyan">{simOptions[simTrack].role}</strong>
+                    </div>
+                    <div className="sim-row">
+                      <span>Portfolio loyihalar:</span>
+                      <strong>{simOptions[simTrack].projects}</strong>
+                    </div>
+                    <div className="sim-salary-box">
+                      <small>Kutilayotgan boshlang‘ich maosh</small>
+                      <div className="salary-big text-aurora">{simOptions[simTrack].salary} / oy</div>
                     </div>
                   </div>
+
+                  <button
+                    className="btn-neon full"
+                    onClick={() => openModal(`${simOptions[simTrack].label} — Bepul Konsultatsiya`)}
+                  >
+                    Ushbu yo‘nalishni boshlash ↗
+                  </button>
                 </div>
               </div>
             </section>
 
-            {/* BENTO ECOSYSTEM */}
-            <section className="section-block">
+            {/* INFINITE TECH MARQUEE */}
+            <div className="marquee-strip">
+              <div className="marquee-track">
+                {[...TECH_MARQUEE, ...TECH_MARQUEE].map((item, i) => (
+                  <span key={i} className="marquee-item">
+                    <i className="star">✦</i> {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* BENTO GRID ADVANTAGES */}
+            <section className="section">
               <div className="container">
-                <div className="section-header-center">
-                  <span className="eyebrow">EKOTIZIM</span>
-                  <h2>Nega kuchli dasturchilar Aetheria’ni tanlaydi?</h2>
+                <div className="sec-head">
+                  <span className="sec-tag">VORTEX EKOTIZIMI</span>
+                  <h2>Nega aynan Vortex Nexus Academy?</h2>
+                  <p>Biz zerikarli ma’ruzalardan voz kechib, to‘liq amaliy Startup-Studio tizimini yaratdik</p>
                 </div>
 
-                <div className="bento-features">
-                  <div className="glass-panel span-2">
-                    <div className="panel-icon">⚡</div>
-                    <h3>Startup Studio Muhiti</h3>
+                <div className="bento-grid">
+                  <div className="bento-box wide">
+                    <div className="bento-icon">🚀</div>
+                    <h3>Real Startup & Product Lab</h3>
                     <p>
-                      Oddiy ma’ruzalar o‘rniga o‘quvchilar dasturchi, dizayner va loyiha menejeridan iborat jamoalarga bo‘linib, 
-                      haqiqiy mijozlar uchun tijoriy mahsulotlar yaratishadi.
+                      O‘quvchilar 3-oydanoq dasturchi, dizayner va PMlardan iborat jamoalarga birlashib, 
+                      haqiqiy buyurtmachilar uchun tijoriy loyihalarni noldan ishga tushirishadi.
                     </p>
                   </div>
-                  <div className="glass-panel">
-                    <div className="panel-icon">🧠</div>
-                    <h3>AI-Powered O‘qitish</h3>
-                    <p>Har bir o‘quvchiga kodni tekshiruvchi shaxsiy AI-assistent va 24/7 yopiq laboratoriyalar ochiq.</p>
+                  <div className="bento-box">
+                    <div className="bento-icon">🤖</div>
+                    <h3>Shaxsiy AI-Assistent</h3>
+                    <p>Har bir o‘quvchi uchun 24/7 kodni tahlil qiluvchi va xatolarni tushuntiruvchi yopiq AI platforma.</p>
                   </div>
-                  <div className="glass-panel">
-                    <div className="panel-icon">🛡️</div>
-                    <h3>Kafolatlangan Stajirovka</h3>
-                    <p>Eng yaxshi 20% bitiruvchilar to‘g‘ridan-to‘g‘ri hamkor IT kompaniyalarda haq to‘lanadigan amaliyot o‘taydi.</p>
+                  <div className="bento-box">
+                    <div className="bento-icon">💎</div>
+                    <h3>30% gacha Grant Dasturi</h3>
+                    <p>Kirish testidan muvaffaqiyatli o‘tgan iqtidorli yoshlar uchun o‘qish to‘loviga maxsus grantlar.</p>
                   </div>
-                  <div className="glass-panel span-2">
-                    <div className="panel-icon">🎯</div>
-                    <h3>Faqat Senior Amaliyotchi Mentorlar</h3>
+                  <div className="bento-box wide">
+                    <div className="bento-icon">🏢</div>
+                    <h3>Kafolatlangan Texnik Suhbat va Stajirovka</h3>
                     <p>
-                      Darslarni nazariyotchilar emas, balki Uzum, EPAM va xalqaro startaplarda har kuni murakkab 
-                      arxitektura quradigan yetakchi muhandislar olib boradi.
+                      Kurs yakunida HR-mutaxassislar rezyume, LinkedIn va GitHub profilingizni tayyorlab, 
+                      40 dan ortiq hamkor IT kompaniyalarga to‘g‘ridan-to‘g‘ri yo‘naltirishadi.
                     </p>
                   </div>
                 </div>
@@ -301,57 +425,72 @@ export default function App() {
 
         {/* ================= 2. YO'NALISHLAR SAHIFASI ================= */}
         {activePage === 'courses' && (
-          <div className="view-enter section-block">
+          <div className="fade-stage section">
             <div className="container">
-              <div className="section-header-center">
-                <span className="eyebrow">O‘QUV DASTURLARI 2026</span>
-                <h1>Zamonaviy IT Yo‘nalishlar</h1>
-                <p className="muted-p">Bozorda eng yuqori talabga ega kasblarni chuqurlashtirilgan dastur asosida o‘rganing</p>
+              <div className="sec-head">
+                <span className="sec-tag">O‘QUV DASTURLARI 2026</span>
+                <h1>Kelajak Kasblari Katalogi</h1>
+                <p>O‘zingizga mos yo‘nalishni tanlang va o‘quv dasturi (Syllabus) bilan tanishing</p>
               </div>
 
-              <div className="filter-pills">
+              <div className="cat-bar">
                 {categories.map(cat => (
                   <button
                     key={cat}
-                    className={`pill-tab ${filter === cat ? 'active' : ''}`}
-                    onClick={() => setFilter(cat)}
+                    className={selectedCat === cat ? 'cat-btn active' : 'cat-btn'}
+                    onClick={() => setSelectedCat(cat)}
                   >
                     {cat}
                   </button>
                 ))}
               </div>
 
-              <div className="courses-grid-modern">
-                {visibleCourses.map(course => (
-                  <div className="course-glass-card" key={course.id}>
+              <div className="courses-grid">
+                {filteredCourses.map(c => (
+                  <div className="course-card-pro" key={c.id}>
                     <div>
-                      <div className="card-top-row">
-                        <span className="cat-label">{course.category}</span>
-                        <span className="glow-badge">{course.badge}</span>
+                      <div className="c-top">
+                        <span className="c-cat">{c.category}</span>
+                        <span className="c-badge">{c.tag}</span>
                       </div>
-                      <h3>{course.title}</h3>
-                      <p className="course-summary">{course.desc}</p>
+                      <h3>{c.title}</h3>
+                      <p className="c-desc">{c.desc}</p>
 
-                      <div className="stack-tags">
-                        {course.stack.map((tech, i) => (
-                          <span key={i}>{tech}</span>
-                        ))}
+                      <div className="c-stack">
+                        {c.stack.map((tech, idx) => <span key={idx}>{tech}</span>)}
                       </div>
+
+                      {/* SYLLABUS TOGGLE */}
+                      <button
+                        className="syllabus-toggle"
+                        onClick={() => setExpandedCourse(expandedCourse === c.id ? null : c.id)}
+                      >
+                        <span>{expandedCourse === c.id ? '▼ O‘quv modullarini yopish' : '▶ O‘quv dasturi (4 modul)'}</span>
+                        <span className="grant-mini">{c.grant}</span>
+                      </button>
+
+                      {expandedCourse === c.id && (
+                        <ul className="syllabus-list">
+                          {c.modules.map((m, i) => (
+                            <li key={i}><span>0{i + 1}.</span> {m}</li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
 
-                    <div className="card-bottom-area">
-                      <div className="specs-row">
+                    <div className="c-bottom">
+                      <div className="c-meta">
                         <div>
                           <small>Davomiyligi</small>
-                          <strong>{course.duration}</strong>
+                          <strong>{c.duration}</strong>
                         </div>
                         <div>
-                          <small>Kutilayotgan maosh</small>
-                          <strong className="salary-txt">{course.salary}</strong>
+                          <small>O‘rtacha maosh</small>
+                          <strong className="cyan">{c.salary}</strong>
                         </div>
                       </div>
-                      <button className="btn-glow full-w" onClick={() => openApplyModal(course.title)}>
-                        Dasturga yozilish ↗
+                      <button className="btn-neon full" onClick={() => openModal(c.title)}>
+                        Bepul darsga yozilish ↗
                       </button>
                     </div>
                   </div>
@@ -363,34 +502,43 @@ export default function App() {
 
         {/* ================= 3. MENTORLAR SAHIFASI ================= */}
         {activePage === 'mentors' && (
-          <div className="view-enter section-block">
+          <div className="fade-stage section">
             <div className="container">
-              <div className="section-header-center">
-                <span className="eyebrow">EXPERT BOARD</span>
-                <h1>Sizga kimlar ustozlik qiladi?</h1>
-                <p className="muted-p">Xalqaro va mahalliy texnologik gigantlarda tajriba to‘plagan amaliyotchi jamoa</p>
+              <div className="sec-head">
+                <span className="sec-tag">SENIOR MENTORS BOARD</span>
+                <h1>Sizga Kimlar Ustozlik Qiladi?</h1>
+                <p>Nazariyotchilar emas, balki har kuni yirik texnologik tizimlar yaratuvchi amaliyotchi muhandislar</p>
               </div>
 
-              <div className="mentors-grid-modern">
+              <div className="mentors-grid">
                 {MENTORS.map(m => (
-                  <div className="mentor-glass-card" key={m.id}>
-                    <div className="mentor-head">
+                  <div className="mentor-card-pro" key={m.id}>
+                    <div className="m-header">
                       <div
-                        className="avatar-ring"
-                        style={{ borderColor: m.accent, boxShadow: `0 0 24px ${m.accent}33` }}
+                        className="m-avatar"
+                        style={{
+                          borderColor: m.color,
+                          boxShadow: `0 0 28px ${m.color}40`,
+                          color: m.color
+                        }}
                       >
                         {m.initials}
                       </div>
                       <div>
-                        <span className="company-chip">{m.company}</span>
+                        <span className="m-comp">{m.company}</span>
                         <h3>{m.name}</h3>
-                        <p className="role-txt">{m.role} • {m.exp}</p>
+                        <p className="m-role">{m.role}</p>
                       </div>
                     </div>
 
-                    <blockquote className="mentor-quote">“{m.quote}”</blockquote>
+                    <p className="m-bio">{m.bio}</p>
 
-                    <div className="stack-tags">
+                    <div className="m-badges">
+                      <span>💼 {m.exp}</span>
+                      <span>🏆 {m.projects}</span>
+                    </div>
+
+                    <div className="c-stack">
                       {m.skills.map((s, idx) => <span key={idx}>{s}</span>)}
                     </div>
                   </div>
@@ -400,46 +548,48 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= 4. KARYERA & NATIJALAR SAHIFASI ================= */}
-        {activePage === 'career' && (
-          <div className="view-enter section-block">
+        {/* ================= 4. NATIJALAR SAHIFASI ================= */}
+        {activePage === 'results' && (
+          <div className="fade-stage section">
             <div className="container">
-              <div className="section-header-center">
-                <span className="eyebrow">CAREER CENTER</span>
-                <h1>Natijalar raqamlarda va hikoyalarda</h1>
-                <p className="muted-p">Bizning HR va Karyera markazimiz rezyume tayyorlashdan to texnik suhbatgacha yordam beradi</p>
+              <div className="sec-head">
+                <span className="sec-tag">IMPACT & CAREERS</span>
+                <h1>Bitiruvchilarimiz Natijalari</h1>
+                <p>Raqamlar va real ishga joylashish ko‘rsatkichlari</p>
               </div>
 
-              <div className="metrics-strip">
-                <div className="glass-panel metric-box">
-                  <h2 className="gradient-text">1,850+</h2>
+              <div className="stats-showcase">
+                <div className="stat-card-glow">
+                  <h2 className="text-aurora">2,400+</h2>
                   <p>Muvaffaqiyatli bitiruvchilar</p>
                 </div>
-                <div className="glass-panel metric-box">
-                  <h2>42+</h2>
+                <div className="stat-card-glow">
+                  <h2>96.2%</h2>
+                  <p>3 oy ichida ishga joylashish</p>
+                </div>
+                <div className="stat-card-glow">
+                  <h2 className="text-aurora">$1,420</h2>
+                  <p>O‘rtacha boshlang‘ich maosh</p>
+                </div>
+                <div className="stat-card-glow">
+                  <h2>45+</h2>
                   <p>Hamkor IT kompaniyalar</p>
-                </div>
-                <div className="glass-panel metric-box">
-                  <h2 className="gradient-text">94.8%</h2>
-                  <p>Ishga joylashish ko‘rsatkichi</p>
-                </div>
-                <div className="glass-panel metric-box">
-                  <h2>4.9/5</h2>
-                  <p>O‘quvchilar mamnunlik indeksi</p>
                 </div>
               </div>
 
-              <h3 className="sub-heading">So‘nggi bitiruvchilarimizning ishga joylashish natijalari</h3>
-              <div className="graduates-grid">
+              <h3 className="sub-sec-title">So‘nggi bitiruvchilarimizning muvaffaqiyat tarixi</h3>
+              <div className="grads-grid">
                 {GRADUATES.map((g, i) => (
-                  <div className="grad-card" key={i}>
-                    <div className="grad-top">
-                      <strong>{g.name}</strong>
-                      <span className="salary-pill">{g.salary} / oy</span>
+                  <div className="grad-card-pro" key={i}>
+                    <div className="g-top">
+                      <div>
+                        <h4>{g.name}</h4>
+                        <span className="g-comp">{g.role} • <strong>{g.company}</strong></span>
+                      </div>
+                      <span className="g-salary">{g.salary}</span>
                     </div>
-                    <p className="grad-role">{g.role} @ <span>{g.company}</span></p>
-                    <div className="grad-project">
-                      <small>Bitiruv loyihasi:</small>
+                    <div className="g-project">
+                      <small>Bitiruv loyihasi ({g.time} ichida):</small>
                       <p>{g.project}</p>
                     </div>
                   </div>
@@ -451,76 +601,89 @@ export default function App() {
 
         {/* ================= 5. ALOQA & GRANT SAHIFASI ================= */}
         {activePage === 'contact' && (
-          <div className="view-enter section-block">
-            <div className="container contact-split">
-              <div className="contact-info-side">
-                <span className="eyebrow">CAMPUS & GRANT</span>
-                <h1>Kelajagingizni bugundan boshlang</h1>
-                <p className="muted-p">
-                  Toshkent markazidagi 24/7 ishlaydigan zamonaviy kampusimizga tashrif buyuring yoki 
-                  30% gacha o‘quv granti uchun suhbatga yoziling.
+          <div className="fade-stage section">
+            <div className="container contact-layout">
+              <div>
+                <span className="sec-tag">ADMISSIONS & CAMPUS</span>
+                <h1>Kelajagingizni Bugun Boshlang</h1>
+                <p className="c-lead">
+                  Toshkent markazidagi 24/7 ishlaydigan innovatsion kampusimizga tashrif buyuring, 
+                  bepul sinov darsida qatnashing va 30% gacha grant yutib oling.
                 </p>
 
-                <div className="campus-cards">
-                  <div className="glass-panel campus-item">
-                    <h4>🌌 Main Campus (Toshkent City)</h4>
-                    <p>Islom Karimov ko‘chasi, 45-uy, Innovatsiyalar Markazi, 4-qavat</p>
-                    <span>Ish vaqti: 09:00 – 22:00 (Har kuni)</span>
+                <div className="campus-list">
+                  <div className="campus-card">
+                    <h4>🌌 Vortex Central Campus</h4>
+                    <p>Toshkent sh., Amir Temur shoh ko‘chasi, 107B (Bodomzor metrosi yonida)</p>
+                    <span>Ish vaqti: 09:00 – 22:00 (Dam olish kunlarisiz)</span>
                   </div>
-                  <div className="glass-panel campus-item">
-                    <h4>📞 Qabul komissiyasi</h4>
-                    <p>+998 (71) 200-88-99 • @aetheria_support</p>
-                    <span>Bepul maslahat va darajani aniqlash testi</span>
+                  <div className="campus-card">
+                    <h4>⚡ Aloqa Markazi & Telegram</h4>
+                    <p>+998 (71) 205-99-00 • @vortex_admissions</p>
+                    <span>Operatorlar 5 daqiqa ichida javob berishadi</span>
                   </div>
                 </div>
               </div>
 
-              <div className="glass-panel form-container">
-                <h3>Grant va Sinov darsiga ariza</h3>
-                <p className="form-sub">Ma’lumotlaringizni qoldiring — mutaxassisimiz 10 daqiqada bog‘lanadi.</p>
+              <div className="form-box-pro">
+                <h3>Bepul Sinov Darsi & Grantga Ariza</h3>
+                <p>Ma’lumotlaringizni qoldiring — sizga mos o‘quv rejasini tuzib beramiz.</p>
 
-                {isSent ? (
-                  <div className="sent-alert">
-                    <div className="check-circle">✓</div>
-                    <h4>Arizangiz muvaffaqiyatli qabul qilindi!</h4>
-                    <p>Tez orada Aetheria koordinatori siz bilan bog‘lanib, kampusga taklifnoma yuboradi.</p>
-                    <button className="btn-glass" onClick={() => setIsSent(false)}>Yangi ariza yuborish</button>
+                {submitted ? (
+                  <div className="success-panel">
+                    <div className="ok-ring">✓</div>
+                    <h4>Arizangiz qabul qilindi!</h4>
+                    <p>Koordinatorimiz tez orada siz bilan bog‘lanib, birinchi bepul dars vaqtini belgilaydi.</p>
+                    <button className="btn-outline-glass" onClick={() => setSubmitted(false)}>
+                      Yana ariza yuborish
+                    </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="cyber-form">
-                    <div className="input-group">
+                  <form onSubmit={handleLeadSubmit} className="pro-form">
+                    <div className="field">
                       <label>Ism va familiyangiz</label>
                       <input
                         type="text"
-                        placeholder="Masalan: Sardor Valiyev"
+                        placeholder="Masalan: Azizbek Karimov"
                         required
-                        value={formData.name}
-                        onChange={e => setFormData({ ...formData, name: e.target.value })}
+                        value={form.name}
+                        onChange={e => setForm({ ...form, name: e.target.value })}
                       />
                     </div>
-                    <div className="input-group">
+                    <div className="field">
                       <label>Telefon raqamingiz</label>
                       <input
                         type="tel"
                         placeholder="+998 90 123 45 67"
                         required
-                        value={formData.phone}
-                        onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                        value={form.phone}
+                        onChange={e => setForm({ ...form, phone: e.target.value })}
                       />
                     </div>
-                    <div className="input-group">
+                    <div className="field">
                       <label>Qiziqtirgan yo‘nalish</label>
                       <select
-                        value={formData.track}
-                        onChange={e => setFormData({ ...formData, track: e.target.value })}
+                        value={form.course}
+                        onChange={e => setForm({ ...form, course: e.target.value })}
                       >
                         {COURSES.map(c => (
                           <option key={c.id} value={c.title}>{c.title}</option>
                         ))}
                       </select>
                     </div>
-                    <button type="submit" className="btn-glow full-w lg">
-                      Arizani tasdiqlash ↗
+                    <div className="field">
+                      <label>Hozirgi darajangiz</label>
+                      <select
+                        value={form.level}
+                        onChange={e => setForm({ ...form, level: e.target.value })}
+                      >
+                        <option>Noldan boshlayman</option>
+                        <option>Boshlang‘ich bilimim bor</option>
+                        <option>Boshqa sohadan IT ga o‘tmoqchiman</option>
+                      </select>
+                    </div>
+                    <button type="submit" className="btn-neon full xl">
+                      Arizani yuborish 🚀
                     </button>
                   </form>
                 )}
@@ -531,57 +694,59 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="glass-footer">
-        <div className="container footer-row">
-          <div className="brand">
-            <div className="brand-orb"></div>
-            <span className="brand-name">AETHERIA</span>
-            <span className="brand-tag">ACADEMY</span>
+      <footer className="pro-footer">
+        <div className="container footer-inner">
+          <div className="logo-group" onClick={() => navigate('home')}>
+            <div className="logo-prism"><span /></div>
+            <div className="logo-words">
+              <strong>VORTEX</strong>
+              <small>NEXUS ACADEMY</small>
+            </div>
           </div>
-          <p className="copyright">© 2026 Aetheria IT Academy. Barcha huquqlar himoyalangan.</p>
-          <div className="footer-nav">
-            <button onClick={() => setActivePage('home')}>Asosiy</button>
-            <button onClick={() => setActivePage('courses')}>Yo‘nalishlar</button>
-            <button onClick={() => setActivePage('mentors')}>Mentorlar</button>
-            <button onClick={() => setActivePage('career')}>Natijalar</button>
-            <button onClick={() => setActivePage('contact')}>Aloqa</button>
+          <p className="copy-txt">© 2026 Vortex Nexus Academy. Kelajak muhandislari makoni.</p>
+          <div className="f-links">
+            <button onClick={() => navigate('home')}>Asosiy</button>
+            <button onClick={() => navigate('courses')}>Yo‘nalishlar</button>
+            <button onClick={() => navigate('mentors')}>Mentorlar</button>
+            <button onClick={() => navigate('results')}>Natijalar</button>
+            <button onClick={() => navigate('contact')}>Aloqa</button>
           </div>
         </div>
       </footer>
 
-      {/* MODAL WINDOW */}
-      {modalTitle && (
-        <div className="modal-overlay" onClick={() => setModalTitle(null)}>
-          <div className="modal-glass" onClick={e => e.stopPropagation()}>
-            <button className="close-x" onClick={() => setModalTitle(null)}>✕</button>
-            <span className="eyebrow">AETHERIA ADMISSIONS</span>
-            <h3>{modalTitle}</h3>
-            <p className="form-sub">Bepul sinov darsi va shaxsiy yo‘l xaritasi tuzish uchun ro‘yxatdan o‘ting.</p>
+      {/* MODAL */}
+      {modalCourse && (
+        <div className="modal-bg" onClick={() => setModalCourse(null)}>
+          <div className="modal-card" onClick={e => e.stopPropagation()}>
+            <button className="modal-x" onClick={() => setModalCourse(null)}>✕</button>
+            <span className="sec-tag">VORTEX ADMISSIONS</span>
+            <h3>{modalCourse}</h3>
+            <p>Bepul sinov darsiga yozilish va grant imkoniyatini bilish uchun ma’lumot qoldiring.</p>
 
-            {isSent ? (
-              <div className="sent-alert">
-                <div className="check-circle">✓</div>
-                <h4>Ro‘yxatdan o‘tdingiz!</h4>
-                <p>Koordinatorlarimiz siz bilan tez orada bog‘lanishadi.</p>
-                <button className="btn-glass" onClick={() => setModalTitle(null)}>Yopish</button>
+            {submitted ? (
+              <div className="success-panel">
+                <div className="ok-ring">✓</div>
+                <h4>Muvaffaqiyatli yuborildi!</h4>
+                <p>Tez orada siz bilan bog‘lanamiz.</p>
+                <button className="btn-outline-glass" onClick={() => setModalCourse(null)}>Yopish</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="cyber-form">
+              <form onSubmit={handleLeadSubmit} className="pro-form">
                 <input
                   type="text"
                   placeholder="Ismingiz"
                   required
-                  value={formData.name}
-                  onChange={e => setFormData({ ...formData, name: e.target.value })}
+                  value={form.name}
+                  onChange={e => setForm({ ...form, name: e.target.value })}
                 />
                 <input
                   type="tel"
                   placeholder="+998 (__) ___-__-__"
                   required
-                  value={formData.phone}
-                  onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                  value={form.phone}
+                  onChange={e => setForm({ ...form, phone: e.target.value })}
                 />
-                <button type="submit" className="btn-glow full-w">
+                <button type="submit" className="btn-neon full">
                   Joy band qilish ↗
                 </button>
               </form>
